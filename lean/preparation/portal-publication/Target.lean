@@ -1,6 +1,7 @@
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.Order.Atoms.Finite
 import Mathlib.Order.Ideal
+import Mathlib.Order.Lattice.Nat
 
 /-! Domination in finite lattice comaximal graphs
 
@@ -20,10 +21,6 @@ def mehdiIsDominating {V : Type u} (G : SimpleGraph V) (D : Set V) : Prop :=
 def mehdiIsNDominatingSet {V : Type u} (G : SimpleGraph V) (n : ℕ) (D : Finset V) : Prop :=
   mehdiIsDominating G D ∧ D.card = n
 
-/-- The minimum cardinality among finite dominating sets. -/
-noncomputable def mehdiDominationNumber {V : Type u} (G : SimpleGraph V) : ℕ :=
-  sInf {n | ∃ D : Finset V, mehdiIsNDominatingSet G n D}
-
 /-- The intersection of the maximal proper ideals. -/
 def MehdiNezhadProblem74.radical (L : Type u) [Lattice L] [BoundedOrder L] : Set L :=
   {x | ∀ I : Order.Ideal L, I.IsMaximal → x ∈ I}
@@ -38,12 +35,6 @@ def MehdiNezhadProblem74.graph (L : Type u) [Lattice L] [BoundedOrder L] :
   Adj x y := x ≠ y ∧ x.val ⊔ y.val = ⊤
   symm := ⟨fun _ _ h => ⟨h.1.symm, by simpa only [sup_comm] using h.2⟩⟩
   loopless := ⟨fun _ h => h.1 rfl⟩
-
-/-- The meet of the coatoms, including the empty meet. -/
-noncomputable def MehdiNezhadProblem74.coatomMeet
-    (L : Type u) [Lattice L] [BoundedOrder L] [Finite L] : L :=
-  letI : Fintype L := Fintype.ofFinite L
-  (univ.filter IsCoatom).inf id
 
 /-- Vertices in the principal downset of a lattice element. -/
 noncomputable def MehdiNezhadProblem74.downset
@@ -64,22 +55,17 @@ noncomputable def MehdiNezhadProblem74.cost
     (S : Finset (MehdiNezhadProblem74.Vertex L)) : ℕ :=
   S.card + ((MehdiNezhadProblem74.downset L (S.inf Subtype.val)) \ S).card
 
-/-- The coatom formula and attainment on all finite lattices. -/
+/-- In the presence of a nonprime maximal ideal, the minimum seed cost is the
+least cardinality of a dominating set, attained by a seed and its downset. -/
 def wishpool_target_prop : Prop :=
   ∀ (L : Type u) [Lattice L] [BoundedOrder L] [Finite L],
-    letI : Fintype L := Fintype.ofFinite L
-    letI : Fintype (MehdiNezhadProblem74.Vertex L) :=
-      Fintype.ofFinite {x : L // x ≠ ⊤ ∧ x ∉ MehdiNezhadProblem74.radical L}
-    let gamma := mehdiDominationNumber (MehdiNezhadProblem74.graph L)
-    MehdiNezhadProblem74.radical L = Set.Iic (MehdiNezhadProblem74.coatomMeet L) ∧
-    (∀ c : L, IsCoatom c → Nonempty (MehdiNezhadProblem74.Vertex L) →
-      c ≠ ⊤ ∧ c ∉ MehdiNezhadProblem74.radical L) ∧
-    (IsEmpty (MehdiNezhadProblem74.Vertex L) → gamma = 0) ∧
-    (∀ S : Finset (MehdiNezhadProblem74.Vertex L), MehdiNezhadProblem74.IsSeed L S →
-      mehdiIsNDominatingSet (MehdiNezhadProblem74.graph L) (MehdiNezhadProblem74.cost L S)
-        (S ∪ MehdiNezhadProblem74.downset L (S.inf Subtype.val))) ∧
-    (Nonempty (MehdiNezhadProblem74.Vertex L) →
-      gamma = sInf {n | ∃ S, MehdiNezhadProblem74.IsSeed L S ∧ n = MehdiNezhadProblem74.cost L S} ∧
-      ∃ S, MehdiNezhadProblem74.IsSeed L S ∧
-        mehdiIsNDominatingSet (MehdiNezhadProblem74.graph L) gamma
-          (S ∪ MehdiNezhadProblem74.downset L (S.inf Subtype.val)))
+    (∃ I : Order.Ideal L, I.IsMaximal ∧
+      ∃ x y : L, x ∉ I ∧ y ∉ I ∧ x ⊓ y ∈ I) →
+    let minimumCost := sInf {n | ∃ S, MehdiNezhadProblem74.IsSeed L S ∧
+      n = MehdiNezhadProblem74.cost L S}
+    (∀ D : Finset (MehdiNezhadProblem74.Vertex L),
+      mehdiIsDominating (MehdiNezhadProblem74.graph L) D → minimumCost ≤ D.card) ∧
+    ∃ S, MehdiNezhadProblem74.IsSeed L S ∧
+      MehdiNezhadProblem74.cost L S = minimumCost ∧
+      mehdiIsNDominatingSet (MehdiNezhadProblem74.graph L) minimumCost
+        (S ∪ MehdiNezhadProblem74.downset L (S.inf Subtype.val))
