@@ -24,6 +24,30 @@
           "value": "由格的序关系计算余原子种子的最小代价，即得普通支配数。达到最小代价的种子给出一个最小支配集。"
         }
       },
+      "review": {
+        "boundary_cases": "The radical is the whole lattice for an empty maximal-ideal family. The nonprime premise supplies a maximal ideal and a reduced vertex. For singleton seeds the set difference counts the coatom once.",
+        "correspondence": {
+          "conclusion": "The minimum cost over nonempty coatom seeds is a lower bound for all dominating set sizes, and an optimal seed together with its meet downset gives a dominating set of that size.",
+          "correspondence": "The lower bound and the attaining set jointly identify the ordinary domination number. The source carrier, adjacency, and nonprime premise match the corresponding Lean definitions.",
+          "definitions": "Section Six gives the ideal intersection, the excluded vertices, join adjacency and the prime ideal test. Section One gives ordinary domination and its minimum size.",
+          "hypotheses": "The domain is every finite bounded lattice with at least one maximal proper ideal containing the meet of two elements lying outside that same ideal.",
+          "reviewer": "site-review-2PWcFuMctA0j3OQ7Mqo5LCNytwpTfcOhQnGyW8HibSk",
+          "scope": "The frozen target addresses the original question in its full nonprime domain. The general radical identity, empty graph computation, and all-seeds domination statement support the fixed proof.",
+          "source_statement": "Problem Seven point Four asks for the ordinary domination number of the reduced comaximal graph for finite lattices whose maximal ideals are not all prime."
+        },
+        "dependencies": "The target uses Mathlib order ideals, simple graphs and finite sets. The solution cites the fixed Trureturing theorem and the graph library’s ordinary domination bound.",
+        "domains": "Finite bounded lattices, maximal proper order ideals, the subtype of reduced vertices, its finite subsets, and natural cardinalities.",
+        "evidence": {
+          "audit_sha256": "115a96609bf90ac65fcd9d107c2ee3e7384a4408c113fb081c4766eadd933f64",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d15e317c0e1f1b8fe763d4acdf3ebe7ef7ee4e2b7964b1830dae4567232f0dda"
+        },
+        "nonvacuity": "The diamond has a maximal ideal containing the meet of two atoms outside it. In general the first outside witness is neither the greatest element nor in the intersection.",
+        "preparer": "site-publication-3b602bf956fe399d985fcf054c16cffa0721557a",
+        "reviewer": "site-review-2PWcFuMctA0j3OQ7Mqo5LCNytwpTfcOhQnGyW8HibSk",
+        "source_sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d",
+        "target_digest": "00df68fc79acda4c3d19ae58dad7f521e8a00f40dba33a2551863a7fbf4b40c0"
+      },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
@@ -34,7 +58,7 @@
         "revision": "3b602bf956fe399d985fcf054c16cffa0721557a",
         "sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "00df68fc79acda4c3d19ae58dad7f521e8a00f40dba33a2551863a7fbf4b40c0"
     }
   }
