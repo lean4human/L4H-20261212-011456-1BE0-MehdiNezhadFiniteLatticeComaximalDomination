@@ -14,28 +14,28 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Determine $\\gamma(\\mathcal{G}(L))$ for every finite lattice $L$ that has at least one nonprime maximal ideal. This is Problem 7.4 of Elham Mehdi-Nezhad’s paper.\n\nLet $C$ be the set of coatoms, the elements immediately below $1$, and let $B(m)=\\{v\\in V:v\\le m\\}$. Establish $J(L)=\\{x\\in L:x\\le\\bigwedge C\\}$, where the empty meet is $1$. If $V$ is empty, prove that $\\gamma(\\mathcal{G}(L))=0$. Otherwise every coatom is a vertex. Prove that every nonempty $S\\subseteq C$ gives a dominating set $S\\cup B(\\bigwedge S)$ and that some such set has minimum possible size. In particular,\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\nThe formula holds for every finite lattice and therefore determines the value throughout Problem 7.4’s class.",
-          "title": "The domination number of a finite lattice comaximal graph",
-          "value": "The finite minimum over coatom subsets computes ordinary domination for every finite lattice in Problem 7.4, including lattices with both prime and nonprime maximal ideals."
+          "statement": "Let $L$ be a finite bounded lattice with at least one nonprime maximal ideal. Determine the ordinary domination number $\\gamma(\\mathcal{G}(L))$ of its reduced comaximal graph.\n\nThe nonprime hypothesis ensures that the reduced vertex set $V$ is nonempty. Let $C$ be the coatoms of $L$ that belong to $V$, where a coatom is an element immediately below $1$. For $m\\in L$, set $B(m)=\\{v\\in V:v\\le m\\}$. Prove the formula\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\nShow that the displayed minimum is a lower bound for the size of every dominating set. Show that some nonempty $S\\subseteq C$ attains this cost and that $S\\cup B(\\bigwedge S)$ is a dominating set of that size.",
+          "title": "Reduced comaximal graph domination in finite lattices with a nonprime maximal ideal",
+          "value": "The least coatom seed cost computes the ordinary domination number from the lattice order. An attaining seed gives a minimum dominating set."
         },
         "zh": {
-          "statement": "对每个存在非素极大理想的有限格 $L$，确定 $\\gamma(\\mathcal{G}(L))$。这是 Elham Mehdi-Nezhad 原文的问题 7.4。\n\n令 $C$ 为所有余原子的集合，余原子是被 $1$ 覆盖的元素。设 $B(m)=\\{v\\in V:v\\le m\\}$。证明 $J(L)=\\{x\\in L:x\\le\\bigwedge C\\}$，其中空集的下确界约定为 $1$。若 $V$ 为空，证明 $\\gamma(\\mathcal{G}(L))=0$。否则每个余原子都是顶点。证明对每个非空 $S\\subseteq C$，集合 $S\\cup B(\\bigwedge S)$ 都是支配集，且其中某个集合具有最小可能的基数。因此，\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\n此公式对每个有限格成立，因而确定了问题 7.4 指定类的全部支配数。",
-          "title": "有限格的共极大图的支配数",
-          "value": "对余原子子集取有限最小值，即可求出问题 7.4 中任意有限格的普通支配数，包括同时具有素和非素极大理想的格。"
+          "statement": "设 $L$ 为存在非素极大理想的有限有界格。确定其约化共极大图的普通支配数 $\\gamma(\\mathcal{G}(L))$。\n\n非素极大理想的存在保证约化顶点集 $V$ 非空。令 $C$ 为 $L$ 中属于 $V$ 的所有余原子组成的集合，其中余原子指被 $1$ 覆盖的元素。对 $m\\in L$，记 $B(m)=\\{v\\in V:v\\le m\\}$。证明下式。\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\n证明式中的最小值是每个支配集基数的下界，并证明存在非空的 $S\\subseteq C$ 达到该代价，且 $S\\cup B(\\bigwedge S)$ 是具有该基数的支配集。",
+          "title": "含非素极大理想的有限格中约化共极大图的支配数",
+          "value": "由格的序关系计算余原子种子的最小代价，即得普通支配数。达到最小代价的种子给出一个最小支配集。"
         }
       },
       "source": {
         "authors": [
           "Elham Mehdi-Nezhad"
         ],
-        "locator": "Section 7, Problem 7.4. Section 6 defines the lattice graph and primeness, and Section 1 defines ordinary domination.",
+        "locator": "Section Seven, Problem Seven point Four. The opening of Section Six defines the reduced lattice comaximal graph and prime maximal ideals. The graph terminology paragraph in Section One defines ordinary domination.",
         "path": "README.md",
-        "prior_credit": "Mehdi-Nezhad posed Problem 7.4 and gave the diamond example in Remark 6.3. Afkhami and Khashyarmanesh studied the lattice comaximal graph and its chromatic and clique numbers. The exact domination formula and its Lean proof are from the fixed Trureturing source cited as the prior solution.",
-        "revision": "e24c8f8b60d38ee4359c19493a539b8fa54909b1",
-        "sha256": "ee9970b18a244ced3535cba0551dc96e97c41497f4178bf75b50a9e7e6caa739"
+        "prior_credit": "Elham Mehdi-Nezhad posed the question and gave the diamond example. Afkhami and Khashyarmanesh studied the lattice comaximal graph. Trureturing proved the attained coatom minimum used to answer the question.",
+        "revision": "3b602bf956fe399d985fcf054c16cffa0721557a",
+        "sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d"
       },
       "state": "preparing",
-      "target_digest": "664083ee67df5e164af9461d0d8e3f05a29943208a3d97d3e07ea02baac50e83"
+      "target_digest": "00df68fc79acda4c3d19ae58dad7f521e8a00f40dba33a2551863a7fbf4b40c0"
     }
   }
 }
