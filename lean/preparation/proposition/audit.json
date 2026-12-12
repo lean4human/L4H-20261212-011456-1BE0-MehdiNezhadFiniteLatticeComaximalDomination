@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A lattice with both prime and nonprime maximal ideals qualifies. An empty family of maximal ideals fails the existential premise.",
+      "clause": "nonprime-domain",
+      "conclusion": "The implication supplies the lower bound and an attaining dominating set for every lattice meeting the nonprime premise.",
+      "definitions": "A maximal proper ideal is nonprime when two elements outside it have their meet in it.",
+      "dependencies": "The premise uses lattice meet and maximality for Mathlib order ideals. It requires no extra structural assumptions.",
+      "hypotheses": "Both witnesses must lie outside the same maximal proper ideal and their meet must lie inside it.",
+      "nonvacuity": "In the diamond, the two atoms outside the ideal below the third atom have meet zero inside that ideal.",
+      "quantifiers": "The outer quantifier ranges over finite bounded lattices and the premise chooses a maximal ideal and two witnesses in the same lattice.",
+      "scope_and_credit": "Elham Mehdi-Nezhad sets the domain in Problem Seven point Four. Trureturing supplies the later evaluation of the domination number.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no maximal ideals, every element satisfies the universal implication, so the intersection is the whole lattice.",
+      "clause": "maximal-ideal-intersection",
+      "conclusion": "An element belongs to the radical precisely when it belongs to every maximal proper ideal.",
+      "definitions": "The radical is the intersection described at the opening of the lattice section. Order ideals are nonempty downsets closed under finite joins.",
+      "dependencies": "The target uses the membership and maximality relations of Mathlib order ideals directly.",
+      "hypotheses": "Maximality restricts the universal implication to maximal proper ideals. The separate nonprime premise provides one such ideal.",
+      "nonvacuity": "The first nonprime witness fails membership in the exhibited maximal ideal, so it lies outside the intersection.",
+      "quantifiers": "For each element, membership requires inclusion in every maximal proper ideal of the given lattice.",
+      "scope_and_credit": "Elham Mehdi-Nezhad specifies the intersection. The upstream coatom-meet identity for the radical is supporting material.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The greatest element is excluded. Distinctness excludes loops. An empty family of maximal ideals yields no reduced vertices.",
+      "clause": "reduced-join-graph",
+      "conclusion": "The subtype represents the reduced carrier and the simple graph represents the undirected join adjacency.",
+      "definitions": "A reduced vertex lies outside the radical and differs from the greatest element. An edge joins distinct vertices whose join equals the greatest element.",
+      "dependencies": "Join commutativity supplies symmetry. The distinctness condition supplies irreflexivity.",
+      "hypotheses": "The bounded order supplies the greatest element. Both endpoints must satisfy the vertex restrictions.",
+      "nonvacuity": "A witness outside the maximal ideal cannot be greatest because its meet with the other witness would then be outside the ideal.",
+      "quantifiers": "The vertex type restricts the lattice carrier and the adjacency test applies to each pair of reduced vertices.",
+      "scope_and_credit": "Section Six gives the reduced graph used by Mehdi-Nezhad. She cites Afkhami and Khashyarmanesh for earlier lattice graph work.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex in the candidate set meets the domination condition by membership, including when it has no neighbor in the set.",
+      "clause": "ordinary-domination",
+      "conclusion": "The lower bound and a dominating set of the prescribed size identify that size as the ordinary domination number.",
+      "definitions": "Membership or an adjacent witness defines ordinary domination. The size predicate pairs domination with exact finite cardinality.",
+      "dependencies": "The target uses a set predicate and the coercion from a finite set of vertices. The fixed graph library uses the same domination predicate.",
+      "hypotheses": "The candidate lies in the reduced carrier. Every subset of this finite carrier can be represented as a finite set.",
+      "nonvacuity": "The whole finite reduced carrier dominates by the membership case.",
+      "quantifiers": "Every vertex must either belong to the candidate set or have an adjacent vertex that belongs to it.",
+      "scope_and_credit": "The terminology paragraph in Section One of Mehdi-Nezhad gives ordinary domination and its least size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton coatom is allowed. The empty set fails the nonemptiness requirement.",
+      "clause": "nonempty-coatom-seed",
+      "conclusion": "The admissible finite sets are exactly the nonempty subsets of the coatoms in the reduced vertex set.",
+      "definitions": "A coatom is a proper element immediately below the greatest element. The vertex type enforces membership in the reduced carrier.",
+      "dependencies": "The Mathlib coatom predicate identifies the elements immediately below the top of the order.",
+      "hypotheses": "The minimum is asserted on the domain with a nonprime maximal ideal. Seed eligibility also requires nonemptiness and coatomicity.",
+      "nonvacuity": "On the nonempty reduced graph the fixed result puts every coatom in the carrier. Finite boundedness puts a coatom above any proper witness.",
+      "quantifiers": "A seed is a finite set of reduced vertices with at least one member. Every member must be a coatom.",
+      "scope_and_credit": "Coatoms occur in Section Six. Trureturing uses nonempty coatom seeds to give the evaluation requested by Mehdi-Nezhad.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is included when the parameter is a reduced vertex. At the top the filter retains the entire reduced carrier.",
+      "clause": "reduced-principal-downset",
+      "conclusion": "The resulting finite set consists of exactly the reduced vertices in the principal downset of the parameter.",
+      "definitions": "The order test is inclusive and compares the underlying lattice value of the vertex with the lattice parameter.",
+      "dependencies": "The filter uses the finite enumeration of the reduced vertex subtype and the partial order on the underlying lattice.",
+      "hypotheses": "Finiteness supplies a finite enumeration of the reduced vertex subtype. The test uses the order of the original lattice.",
+      "nonvacuity": "At a seed coatom the filter includes that coatom, and the cost removes the seed before counting the rest of the downset.",
+      "quantifiers": "For each lattice parameter the filter tests every reduced vertex for lying below that parameter.",
+      "scope_and_credit": "The principal downset in the formula belongs to the Trureturing evaluation of the original domination question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton seed the downset contains the seed coatom, which is counted once. Nonemptiness excludes the empty meet case.",
+      "clause": "exact-minimum-cost",
+      "conclusion": "The natural infimum of the seed costs is the displayed minimum. Its equality with the domination number follows from the bound and attainment.",
+      "definitions": "The cost adds the seed cardinality to the number of reduced vertices below the meet that are outside the seed.",
+      "dependencies": "The target uses the finite meet of seed elements, finite set difference, and natural infimum of costs.",
+      "hypotheses": "The nonprime premise supplies a reduced vertex. Finite boundedness and the coatom membership fact supply an eligible seed.",
+      "nonvacuity": "The eligible seed family is nonempty on the source domain. In the diamond a singleton seed gives cost one.",
+      "quantifiers": "The candidate natural numbers range over all eligible nonempty coatom seeds in the given lattice.",
+      "scope_and_credit": "Trureturing gives the exact formula, evaluating the quantity requested by Elham Mehdi-Nezhad throughout her stated domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound covers all dominating sets, including the entire carrier and any singleton that dominates.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Every dominating set has size greater than or equal to the computed minimum seed cost.",
+      "definitions": "The left side is the minimum of the specified seed costs. The right side is the cardinality of the candidate dominating set.",
+      "dependencies": "The fixed result identifies the minimum with the domination number. The graph library bounds that number by the size of any dominating set.",
+      "hypotheses": "The lattice meets the nonprime premise and the given finite set satisfies ordinary domination.",
+      "nonvacuity": "The finite reduced carrier can serve as a dominating set because it contains every vertex.",
+      "quantifiers": "The bound quantifies over every finite set of reduced vertices satisfying ordinary domination.",
+      "scope_and_credit": "This is the universal lower inequality for the exact value asked for by Mehdi-Nezhad and evaluated by Trureturing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The union counts overlapping vertices once. Its cardinality agrees with the cost that removes the overlap.",
+      "clause": "attaining-dominating-set",
+      "conclusion": "The seed cost equals the displayed minimum and the constructed union dominates with precisely that cardinality.",
+      "definitions": "The constructed set is the union of the seed with the reduced vertices below its meet. The size predicate records ordinary domination and cardinality.",
+      "dependencies": "The fixed theorem gives the optimal seed union and the seed cardinality identity. The wrapper gives their consequences in the local predicates.",
+      "hypotheses": "The witness is a nonempty finite set of coatom vertices of the lattice under the nonprime hypothesis.",
+      "nonvacuity": "The diamond gives a singleton optimum. The fixed theorem supplies an optimal seed in every eligible lattice.",
+      "quantifiers": "The chosen seed simultaneously satisfies eligibility, optimal cost, domination by its union, and exact cardinality of that union.",
+      "scope_and_credit": "Trureturing supplies the attaining coatom construction. It realizes the answer to Mehdi-Nezhad’s Problem Seven point Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d15e317c0e1f1b8fe763d4acdf3ebe7ef7ee4e2b7964b1830dae4567232f0dda",
+  "repository": "lean4human/L4H-20261212-011456-1BE0-MehdiNezhadFiniteLatticeComaximalDomination",
+  "reviewer_operation": "site-review-2PWcFuMctA0j3OQ7Mqo5LCNytwpTfcOhQnGyW8HibSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entire question in Problem Seven point Four asks for the ordinary domination number of the reduced comaximal graph on finite lattices with some nonprime maximal ideal. The frozen source and Lean target preserve the same ideal, vertex and edge definitions and the same existential counterexample to primeness. The explicit coatom minimum is established by a lower bound for every dominating set and a dominating set attaining that bound at the cost of an admissible seed. Together they specify the exact value throughout the original domain. Trureturing supplied the evaluation and construction.",
+  "source_digest": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d",
+  "target_id": "proposition"
+}

@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $L$ be a finite bounded lattice with at least one nonprime maximal ideal. Determine the ordinary domination number $\\gamma(\\mathcal{G}(L))$ of its reduced comaximal graph.",
+      "id": "nonprime-domain",
+      "lean_fragment": "∀ (L : Type u) [Lattice L] [BoundedOrder L] [Finite L],\n    (∃ I : Order.Ideal L, I.IsMaximal ∧\n      ∃ x y : L, x ∉ I ∧ y ∉ I ∧ x ⊓ y ∈ I) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J(L)$ be the intersection of all maximal ideals. If the family of maximal ideals is empty, set $J(L)=L$.",
+      "id": "maximal-ideal-intersection",
+      "lean_fragment": "def MehdiNezhadProblem74.radical (L : Type u) [Lattice L] [BoundedOrder L] : Set L :=\n  {x | ∀ I : Order.Ideal L, I.IsMaximal → x ∈ I}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The reduced comaximal graph $\\mathcal{G}(L)$ has vertex set $V=L\\setminus(\\{1\\}\\cup J(L))$. Distinct vertices $x,y$ are adjacent exactly when $x\\vee y=1$.",
+      "id": "reduced-join-graph",
+      "lean_fragment": "def MehdiNezhadProblem74.Vertex (L : Type u) [Lattice L] [BoundedOrder L] : Type u :=\n  {x : L // x ≠ ⊤ ∧ x ∉ MehdiNezhadProblem74.radical L}\n\n/-- The join graph on the reduced vertex set. -/\ndef MehdiNezhadProblem74.graph (L : Type u) [Lattice L] [BoundedOrder L] :\n    SimpleGraph (MehdiNezhadProblem74.Vertex L) where\n  Adj x y := x ≠ y ∧ x.val ⊔ y.val = ⊤\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by simpa only [sup_comm] using h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $D$ of vertices dominates if every vertex outside $D$ has a neighbor in $D$. The domination number $\\gamma$ is the minimum cardinality of a dominating set.",
+      "id": "ordinary-domination",
+      "lean_fragment": "def mehdiIsDominating {V : Type u} (G : SimpleGraph V) (D : Set V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\n/-- A dominating set of the stated cardinality. -/\ndef mehdiIsNDominatingSet {V : Type u} (G : SimpleGraph V) (n : ℕ) (D : Finset V) : Prop :=\n  mehdiIsDominating G D ∧ D.card = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $C$ be the coatoms of $L$ that belong to $V$, where a coatom is an element immediately below $1$.",
+      "id": "nonempty-coatom-seed",
+      "lean_fragment": "def MehdiNezhadProblem74.IsSeed (L : Type u) [Lattice L] [BoundedOrder L]\n    (S : Finset (MehdiNezhadProblem74.Vertex L)) : Prop :=\n  S.Nonempty ∧ ∀ c ∈ S, IsCoatom c.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\in L$, set $B(m)=\\{v\\in V:v\\le m\\}$.",
+      "id": "reduced-principal-downset",
+      "lean_fragment": "noncomputable def MehdiNezhadProblem74.downset\n    (L : Type u) [Lattice L] [BoundedOrder L] [Finite L]\n    (m : L) : Finset (MehdiNezhadProblem74.Vertex L) :=\n  letI : Fintype (MehdiNezhadProblem74.Vertex L) :=\n    Fintype.ofFinite {x : L // x ≠ ⊤ ∧ x ∉ MehdiNezhadProblem74.radical L}\n  univ.filter fun v => v.val ≤ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the formula\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$",
+      "id": "exact-minimum-cost",
+      "lean_fragment": "noncomputable def MehdiNezhadProblem74.cost\n    (L : Type u) [Lattice L] [BoundedOrder L] [Finite L]\n    (S : Finset (MehdiNezhadProblem74.Vertex L)) : ℕ :=\n  S.card + ((MehdiNezhadProblem74.downset L (S.inf Subtype.val)) \\ S).card\n\n/-- In the presence of a nonprime maximal ideal, the minimum seed cost is the\nleast cardinality of a dominating set, attained by a seed and its downset. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Lattice L] [BoundedOrder L] [Finite L],\n    (∃ I : Order.Ideal L, I.IsMaximal ∧\n      ∃ x y : L, x ∉ I ∧ y ∉ I ∧ x ⊓ y ∈ I) →\n    let minimumCost := sInf {n | ∃ S, MehdiNezhadProblem74.IsSeed L S ∧\n      n = MehdiNezhadProblem74.cost L S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the displayed minimum is a lower bound for the size of every dominating set.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "(∀ D : Finset (MehdiNezhadProblem74.Vertex L),\n      mehdiIsDominating (MehdiNezhadProblem74.graph L) D → minimumCost ≤ D.card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that some nonempty $S\\subseteq C$ attains this cost and that $S\\cup B(\\bigwedge S)$ is a dominating set of that size.",
+      "id": "attaining-dominating-set",
+      "lean_fragment": "∃ S, MehdiNezhadProblem74.IsSeed L S ∧\n      MehdiNezhadProblem74.cost L S = minimumCost ∧\n      mehdiIsNDominatingSet (MehdiNezhadProblem74.graph L) minimumCost\n        (S ∪ MehdiNezhadProblem74.downset L (S.inf Subtype.val))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b602bf956fe399d985fcf054c16cffa0721557a",
+  "reading": {
+    "en": {
+      "contribution": "The target determines the number as the least cost of a nonempty set of coatom vertices. The cost counts that set and the extra reduced vertices below its meet. A universal lower bound and a dominating set of that size certify the value.",
+      "credit": "Elham Mehdi-Nezhad posed the question and described the diamond example. Afkhami and Khashyarmanesh studied the comaximal graph of a lattice. Trureturing proved the attained coatom minimum.",
+      "motivation": "Mehdi-Nezhad asks for the ordinary domination number of a finite lattice’s reduced comaximal graph when at least one maximal ideal is nonprime. Her diamond example shows how domination can change when primeness fails.",
+      "statement": "Let $L$ be a finite bounded lattice with at least one nonprime maximal ideal. Determine the ordinary domination number $\\gamma(\\mathcal{G}(L))$ of its reduced comaximal graph.\n\nThe nonprime hypothesis ensures that the reduced vertex set $V$ is nonempty. Let $C$ be the coatoms of $L$ that belong to $V$, where a coatom is an element immediately below $1$. For $m\\in L$, set $B(m)=\\{v\\in V:v\\le m\\}$. Prove the formula\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\nShow that the displayed minimum is a lower bound for the size of every dominating set. Show that some nonempty $S\\subseteq C$ attains this cost and that $S\\cup B(\\bigwedge S)$ is a dominating set of that size.",
+      "title": "Reduced comaximal graph domination in finite lattices with a nonprime maximal ideal"
+    },
+    "zh": {
+      "contribution": "目标把普通支配数刻画为非空余原子顶点集的最小代价。代价计入种子顶点以及位于种子之交下方且在种子之外的约化顶点。每个支配集都满足所得下界，并有支配集达到这个下界。",
+      "credit": "Elham Mehdi-Nezhad 提出原题并给出菱形格示例。Afkhami 和 Khashyarmanesh 研究了格的共极大图。Trureturing 证明了可达到的余原子最小值公式。",
+      "motivation": "Mehdi-Nezhad 提出的问题是，有限格存在非素极大理想时，如何确定其约化共极大图的普通支配数。她给出的菱形格例子展示了素性失效后这种图的支配性质如何变化。",
+      "statement": "设 $L$ 为存在非素极大理想的有限有界格。确定其约化共极大图的普通支配数 $\\gamma(\\mathcal{G}(L))$。\n\n非素极大理想的存在保证约化顶点集 $V$ 非空。令 $C$ 为 $L$ 中属于 $V$ 的所有余原子组成的集合，其中余原子指被 $1$ 覆盖的元素。对 $m\\in L$，记 $B(m)=\\{v\\in V:v\\le m\\}$。证明下式。\n\n$$\n\\gamma(\\mathcal{G}(L))=\n\\min_{\\varnothing\\ne S\\subseteq C}\n\\left(|S|+\\left|B\\!\\left(\\bigwedge S\\right)\\setminus S\\right|\\right).\n$$\n\n证明式中的最小值是每个支配集基数的下界，并证明存在非空的 $S\\subseteq C$ 达到该代价，且 $S\\cup B(\\bigwedge S)$ 是具有该基数的支配集。",
+      "title": "含非素极大理想的有限格中约化共极大图的支配数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011456-1BE0-MehdiNezhadFiniteLatticeComaximalDomination",
+  "review_scope": {
+    "boundary_cases": "The radical is the whole lattice for an empty maximal-ideal family. The nonprime premise supplies a maximal ideal and a reduced vertex. For singleton seeds the set difference counts the coatom once.",
+    "correspondence": {
+      "conclusion": "The minimum cost over nonempty coatom seeds is a lower bound for all dominating set sizes, and an optimal seed together with its meet downset gives a dominating set of that size.",
+      "correspondence": "The lower bound and the attaining set jointly identify the ordinary domination number. The source carrier, adjacency, and nonprime premise match the corresponding Lean definitions.",
+      "definitions": "Section Six gives the ideal intersection, the excluded vertices, join adjacency and the prime ideal test. Section One gives ordinary domination and its minimum size.",
+      "hypotheses": "The domain is every finite bounded lattice with at least one maximal proper ideal containing the meet of two elements lying outside that same ideal.",
+      "reviewer": "site-review-2PWcFuMctA0j3OQ7Mqo5LCNytwpTfcOhQnGyW8HibSk",
+      "scope": "The frozen target addresses the original question in its full nonprime domain. The general radical identity, empty graph computation, and all-seeds domination statement support the fixed proof.",
+      "source_statement": "Problem Seven point Four asks for the ordinary domination number of the reduced comaximal graph for finite lattices whose maximal ideals are not all prime."
+    },
+    "dependencies": "The target uses Mathlib order ideals, simple graphs and finite sets. The solution cites the fixed Trureturing theorem and the graph library’s ordinary domination bound.",
+    "domains": "Finite bounded lattices, maximal proper order ideals, the subtype of reduced vertices, its finite subsets, and natural cardinalities.",
+    "nonvacuity": "The diamond has a maximal ideal containing the meet of two atoms outside it. In general the first outside witness is neither the greatest element nor in the intersection.",
+    "preparer": "site-publication-3b602bf956fe399d985fcf054c16cffa0721557a",
+    "reviewer": "site-review-2PWcFuMctA0j3OQ7Mqo5LCNytwpTfcOhQnGyW8HibSk",
+    "source_sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d",
+    "target_digest": "00df68fc79acda4c3d19ae58dad7f521e8a00f40dba33a2551863a7fbf4b40c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Elham Mehdi-Nezhad"
+    ],
+    "locator": "Section Seven, Problem Seven point Four. The opening of Section Six defines the reduced lattice comaximal graph and prime maximal ideals. The graph terminology paragraph in Section One defines ordinary domination.",
+    "path": "README.md",
+    "prior_credit": "Elham Mehdi-Nezhad posed the question and gave the diamond example. Afkhami and Khashyarmanesh studied the lattice comaximal graph. Trureturing proved the attained coatom minimum used to answer the question.",
+    "revision": "3b602bf956fe399d985fcf054c16cffa0721557a",
+    "sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d"
+  },
+  "source_digest": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d",
+  "sources": {
+    "README.md": {
+      "sha256": "d1781cd91a794e60c180257bf6529945933254dd48b51402049cceeface74c0d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.Order.Atoms.Finite\nimport Mathlib.Order.Ideal\nimport Mathlib.Order.Lattice.Nat\n\n/-! Domination in finite lattice comaximal graphs\n\nStatement for Mehdi-Nezhad's Problem 7.4 (arXiv:2611.08022v1).\n-/\n\nuniverse u\n\nopen scoped Classical\nopen Finset\n\n/-- A dominating set contains every vertex or one of its neighbors. -/\ndef mehdiIsDominating {V : Type u} (G : SimpleGraph V) (D : Set V) : Prop :=\n  ∀ v, v ∈ D ∨ ∃ w ∈ D, G.Adj v w\n\n/-- A dominating set of the stated cardinality. -/\ndef mehdiIsNDominatingSet {V : Type u} (G : SimpleGraph V) (n : ℕ) (D : Finset V) : Prop :=\n  mehdiIsDominating G D ∧ D.card = n\n\n/-- The intersection of the maximal proper ideals. -/\ndef MehdiNezhadProblem74.radical (L : Type u) [Lattice L] [BoundedOrder L] : Set L :=\n  {x | ∀ I : Order.Ideal L, I.IsMaximal → x ∈ I}\n\n/-- The paper's reduced vertex set. -/\ndef MehdiNezhadProblem74.Vertex (L : Type u) [Lattice L] [BoundedOrder L] : Type u :=\n  {x : L // x ≠ ⊤ ∧ x ∉ MehdiNezhadProblem74.radical L}\n\n/-- The join graph on the reduced vertex set. -/\ndef MehdiNezhadProblem74.graph (L : Type u) [Lattice L] [BoundedOrder L] :\n    SimpleGraph (MehdiNezhadProblem74.Vertex L) where\n  Adj x y := x ≠ y ∧ x.val ⊔ y.val = ⊤\n  symm := ⟨fun _ _ h => ⟨h.1.symm, by simpa only [sup_comm] using h.2⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\n/-- Vertices in the principal downset of a lattice element. -/\nnoncomputable def MehdiNezhadProblem74.downset\n    (L : Type u) [Lattice L] [BoundedOrder L] [Finite L]\n    (m : L) : Finset (MehdiNezhadProblem74.Vertex L) :=\n  letI : Fintype (MehdiNezhadProblem74.Vertex L) :=\n    Fintype.ofFinite {x : L // x ≠ ⊤ ∧ x ∉ MehdiNezhadProblem74.radical L}\n  univ.filter fun v => v.val ≤ m\n\n/-- Nonempty sets of vertices consisting of coatoms. -/\ndef MehdiNezhadProblem74.IsSeed (L : Type u) [Lattice L] [BoundedOrder L]\n    (S : Finset (MehdiNezhadProblem74.Vertex L)) : Prop :=\n  S.Nonempty ∧ ∀ c ∈ S, IsCoatom c.val\n\n/-- The cardinality of the seed together with the downset below its meet. -/\nnoncomputable def MehdiNezhadProblem74.cost\n    (L : Type u) [Lattice L] [BoundedOrder L] [Finite L]\n    (S : Finset (MehdiNezhadProblem74.Vertex L)) : ℕ :=\n  S.card + ((MehdiNezhadProblem74.downset L (S.inf Subtype.val)) \\ S).card\n\n/-- In the presence of a nonprime maximal ideal, the minimum seed cost is the\nleast cardinality of a dominating set, attained by a seed and its downset. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (L : Type u) [Lattice L] [BoundedOrder L] [Finite L],\n    (∃ I : Order.Ideal L, I.IsMaximal ∧\n      ∃ x y : L, x ∉ I ∧ y ∉ I ∧ x ⊓ y ∈ I) →\n    let minimumCost := sInf {n | ∃ S, MehdiNezhadProblem74.IsSeed L S ∧\n      n = MehdiNezhadProblem74.cost L S}\n    (∀ D : Finset (MehdiNezhadProblem74.Vertex L),\n      mehdiIsDominating (MehdiNezhadProblem74.graph L) D → minimumCost ≤ D.card) ∧\n    ∃ S, MehdiNezhadProblem74.IsSeed L S ∧\n      MehdiNezhadProblem74.cost L S = minimumCost ∧\n      mehdiIsNDominatingSet (MehdiNezhadProblem74.graph L) minimumCost\n        (S ∪ MehdiNezhadProblem74.downset L (S.inf Subtype.val))\n",
+    "state": "preparing",
+    "target_digest": "00df68fc79acda4c3d19ae58dad7f521e8a00f40dba33a2551863a7fbf4b40c0"
+  },
+  "target_id": "proposition"
+}
